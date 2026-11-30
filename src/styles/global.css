@@ -1836,8 +1836,10 @@ dialog.sheet .sheet-head { touch-action: none; cursor: grab; height: auto; paddi
 @media (max-width: 340px) { .dock { gap: 0; padding-inline: 4px; } .dock .tab { font-size: 12px; } }
 /* בית: כותרות כרטיסים לא גולשות במסך צר */
 @media (max-width: 340px) { .bento .tile strong { font-size: 18px; } .bento .tile .d { font-size: 14px; } }
-/* שאלות נפוצות: ריווח בין קבוצות */
-section[data-group] + section[data-group] > h2.section:first-child { margin-top: var(--s6); }
+/* כותרת שפותחת אזור שיש תוכן מעליו (קבוצה, דיווח תקלה, סרטונים): רווח כמו כל כותרת */
+* + section > h2.section:first-child { margin-top: var(--s6); }
+/* אנשי קשר: המסגרת הראשונה לא צמודה לכפתורי הסינון */
+#groups > section:first-child > h2.section { margin-top: var(--s4); }
 /* סכומים: הערת התוקף בשורה משלה, הסכום לא נדחס */
 .figs li strong { grid-column: 1 / -1; }
 .figs li .muted { grid-column: 1 / -1; text-align: start; }
