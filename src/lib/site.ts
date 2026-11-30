@@ -29,15 +29,15 @@ export const waHref = (p: string) => `https://wa.me/972${p.slice(1)}`;
 
 // הסדר כאן הוא סדר כפתורי הסינון בעמוד הזכויות
 export const categoryLabels: Record<string, string> = {
-  service: 'קליטה ושירות',
-  holidays: 'חופשות',
+  'service-relief': 'הקלות בשירות',
   financial: 'כלכלה וסיוע',
+  work: 'עבודה',
+  holidays: 'חופשות',
   'lone-soldier': 'חייל בודד',
   housing: 'דיור והלנה',
   family: 'משפחה והורות',
-  'service-relief': 'הקלות בשירות',
-  special: 'קיצור שירות',
-  work: 'עבודה',
   health: 'בריאות',
+  special: 'קיצור שירות',
+  service: 'קליטה ושירות',
   other: 'אחר',
 };
