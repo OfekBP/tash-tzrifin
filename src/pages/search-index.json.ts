@@ -122,12 +122,12 @@ export const GET: APIRoute = async () => {
     items.push({
       id: `c-${a.id}`,
       kind: 'contact',
-      title: `${p.data.name} · ${a.data.units.join(', ')}`,
+      title: `${a.data.units.join(' · ')}`,
       type: `איש קשר · ${fw.data.name}`,
-      // בלי מילים כלליות (מש״קית, טלפון): הן מובילות לעמוד אנשי הקשר, ואיש קשר בודד נמצא לפי שם, יחידה או מסגרת
+      // בלי מילים כלליות (מש״קית, טלפון): הן מובילות לעמוד אנשי הקשר, ואיש קשר בודד נמצא לפי יחידה או מסגרת
       summary: '',
       keywords: `${fw.data.name} ${a.data.units.join(' ')}`,
-      url: href(`/contacts/?q=${encodeURIComponent(a.data.units[0])}`),
+      url: href(`/contacts/?fw=${encodeURIComponent(fw.id)}&q=${encodeURIComponent(a.data.units[0])}`),
     });
   }
 

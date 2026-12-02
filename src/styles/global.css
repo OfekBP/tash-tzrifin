@@ -2072,3 +2072,5 @@ details.acc > summary > :is(h2, h3) { margin: 0; font: inherit; color: inherit; 
 
 /* הבהרה מודגשת בראש עמוד זכות */
 .notice.key { margin: 0 0 var(--s4); color: var(--dark); font-weight: 700; }
+
+.avatar svg { width: 24px; height: 24px; }

@@ -6,58 +6,58 @@
 - id: ofek-mat
   framework: ofek
   units: [מע״ת]
-  person: roee-atzmon
+  person: contact-01
 - id: ofek-mab
   framework: ofek
   units: [מא״ב, מע״מ, מט״ס]
-  person: lian-yerushalmi
+  person: contact-02
 - id: ofek-engineering
   framework: ofek
   units: [מטה הנדסי, AI, טייסת מנהלה, תשתיות, מת״ן]
-  person: elian-lisbron
+  person: contact-03
 - id: ofek-mahan
   framework: ofek
   units: [מה״ן]
-  person: lian-ben-gigi
+  person: contact-04
 
 # ---- לה״ב ----
 - id: lahav-hq
   framework: lahav
   units: [מפקדה, מהלול]
-  person: lin-subai
+  person: contact-05
 - id: lahav-yakal
   framework: lahav
   units: [יחק״ל]
-  person: michelle-isakov
+  person: contact-06
 - id: lahav-haruvit
   framework: lahav
   units: [חרובית]
-  person: liel-maya
+  person: contact-07
 
 # ---- 108 ----
 - id: f108-admin
   framework: f108
   units: [מנהלה]
-  person: liel-maya
+  person: contact-07
 - id: f108-integration
   framework: f108
   units: [אינטגרציה, תוה״ן]
-  person: roni-levi
+  person: contact-08
 - id: f108-mofat
   framework: f108
   units: [מופ״ת]
-  person: roni-tzoref
+  person: contact-09
 - id: f108-mitnam
   framework: f108
   units: [מתנ״ם]
-  person: lian-ben-gigi
+  person: contact-04
 
 # ---- 502 ----
 - id: f502-ops
   framework: f502
   units: [מבצעים, אמל״ח, סייבר]
-  person: noga-suissa
+  person: contact-10
 - id: f502-admin
   framework: f502
   units: [מנהלה, איתן דרום מרכז צפון]
-  person: maya-neta
+  person: contact-11

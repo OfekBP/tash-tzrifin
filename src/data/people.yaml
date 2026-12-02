@@ -6,8 +6,7 @@
 # phone:     10 ספרות ללא מקפים
 # status:    approved = מותר לפרסום. כל אנשי הקשר כאן נמסרו על ידי אופק בן פורת.
 
-- id: roee-atzmon
-  name: רועי עצמון
+- id: contact-01
   phone: "0534289108"
   whatsapp: unknown
   status: approved
@@ -15,8 +14,7 @@
   approvedBy: אופק בן פורת
   approvedOn: 2026-11-16
 
-- id: lian-yerushalmi
-  name: ליאן ירושלמי
+- id: contact-02
   phone: "0534305629"
   whatsapp: unknown
   status: approved
@@ -24,8 +22,7 @@
   approvedBy: אופק בן פורת
   approvedOn: 2026-11-16
 
-- id: elian-lisbron
-  name: אליאן ליסברון
+- id: contact-03
   phone: "0527928311"
   whatsapp: unknown
   status: approved
@@ -33,8 +30,7 @@
   approvedBy: אופק בן פורת
   approvedOn: 2026-11-16
 
-- id: lian-ben-gigi
-  name: ליאן בן גיגי
+- id: contact-04
   phone: "0558874818"
   whatsapp: unknown
   status: approved
@@ -42,8 +38,7 @@
   approvedBy: אופק בן פורת
   approvedOn: 2026-11-16
 
-- id: lin-subai
-  name: לין סובעי
+- id: contact-05
   phone: "0532701958"
   whatsapp: unknown
   status: approved
@@ -51,8 +46,7 @@
   approvedBy: אופק בן פורת
   approvedOn: 2026-11-16
 
-- id: michelle-isakov
-  name: מישל איסחקוב
+- id: contact-06
   phone: "0526556150"
   whatsapp: unknown
   status: approved
@@ -60,8 +54,7 @@
   approvedBy: אופק בן פורת
   approvedOn: 2026-11-16
 
-- id: liel-maya
-  name: ליאל מאיה
+- id: contact-07
   phone: "0534233643"
   whatsapp: unknown
   status: approved
@@ -69,8 +62,7 @@
   approvedBy: אופק בן פורת
   approvedOn: 2026-11-16
 
-- id: roni-levi
-  name: רוני לוי
+- id: contact-08
   phone: "0547214814"
   whatsapp: unknown
   status: approved
@@ -78,8 +70,7 @@
   approvedBy: אופק בן פורת
   approvedOn: 2026-11-16
 
-- id: roni-tzoref
-  name: רוני צורף
+- id: contact-09
   phone: "0548380953"
   whatsapp: unknown
   status: approved
@@ -87,8 +78,7 @@
   approvedBy: אופק בן פורת
   approvedOn: 2026-11-16
 
-- id: noga-suissa
-  name: נוגה סויסה
+- id: contact-10
   phone: "0548702270"
   whatsapp: unknown
   status: approved
@@ -96,8 +86,7 @@
   approvedBy: אופק בן פורת
   approvedOn: 2026-11-16
 
-- id: maya-neta
-  name: מאיה נטע
+- id: contact-11
   phone: "0532479926"
   whatsapp: unknown
   status: approved
@@ -107,7 +96,6 @@
 
 # איש קשר טכני לאתר (מוצג בכרטיס "דיווח על תקלה / הצעה לשיפור")
 - id: ofek-ben-porat
-  name: אופק בן פורת
   phone: "0528818554"
   whatsapp: unknown
   role: דיווח על תקלה באתר / הצעה לשיפור

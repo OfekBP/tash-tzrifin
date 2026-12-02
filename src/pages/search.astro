@@ -5,10 +5,10 @@ import { href } from '../lib/site';
 
 const urls = { index: href('/search-index.json'), quiz: href('/guide-me/'), rights: href('/rights/'), contacts: href('/contacts/') };
 ---
-<Base title="חיפוש" lead="זכות, מדריך, בנק, יחידה או שם" back="/">
+<Base title="חיפוש" lead="זכות, מדריך, בנק, יחידה או מסגרת" back="/">
   <div slot="head" class="searchbar">
     <Icon name="search" />
-    <input type="search" id="q" placeholder="למשל: ריכוז יתרות, חופשה, ליאן" aria-label="חיפוש" autocomplete="off" enterkeyhint="search" />
+    <input type="search" id="q" placeholder="למשל: יתרות, דיור, מנהלה" aria-label="חיפוש" autocomplete="off" enterkeyhint="search" />
   </div>
   <div id="search-app" data-urls={JSON.stringify(urls)}>
     <p class="muted small" id="hint">התחילו להקליד, והתוצאות יופיעו כאן.</p>

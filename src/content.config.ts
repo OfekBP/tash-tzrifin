@@ -157,7 +157,6 @@ const guides = defineCollection({
 const people = defineCollection({
   loader: file('src/data/people.yaml'),
   schema: z.object({
-    name: z.string(),
     phone: z.string().regex(/^05\d{8}$/, 'מספר טלפון נייד ישראלי: 10 ספרות ללא מקפים, מתחיל ב-05'),
     whatsapp: z.enum(['yes', 'no', 'unknown']).default('unknown'),
     role: z.string().optional(),

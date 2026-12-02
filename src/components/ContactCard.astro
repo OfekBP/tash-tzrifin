@@ -15,7 +15,7 @@ interface Props {
   hue?: 'a' | 'b' | 'c' | 'd';
 }
 const { id, name, phone, whatsapp, units = [], framework = '', role, hue = 'a' } = Astro.props;
-const sub = units.length > 0 ? units.join(' · ') : (role ?? '');
+const sub = units.length > 0 ? 'לפניות ת״ש' : (role ?? '');
 ---
 <div class="prow" id={`p-${id}`} data-person data-search={`${name}|${[framework, ...units, role ?? ''].join(' ')}|`}>
   <button
@@ -31,7 +31,7 @@ const sub = units.length > 0 ? units.join(' · ') : (role ?? '');
     data-wa={whatsapp === 'no' ? '' : waHref(phone)}
     data-hue={hue}
   >
-    <span class="avatar" data-h={hue} aria-hidden="true">{name.trim()[0]}</span>
+    <span class="avatar" data-h={hue} aria-hidden="true"><Icon name="person" /></span>
     <span class="tx">
       <span class="t" data-hl>{name}</span>
       {sub ? <span class="s" data-hl>{sub}</span> : null}

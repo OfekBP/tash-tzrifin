@@ -104,6 +104,16 @@ test.describe('חיפוש בעמוד', () => {
     }
   });
 
+  test('חיפוש יחידה באתר פותח את השיוך במסגרת הנכונה', async ({ page }) => {
+    await page.goto('search/');
+    await page.locator('#q').fill('מנהלה');
+    const result = page.locator('#results a[href*="fw=f108"]').first();
+    await result.click();
+    await expect(page.locator('[data-fw="f108"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#p-f108-admin .t')).toHaveText('מנהלה');
+    await expect(page.locator('#p-f108-admin a[href^="tel:"]')).toBeVisible();
+  });
+
   test('אנשי קשר: כל הצעת חיפוש של העמוד מחזירה תוצאות', async ({ page }) => {
     await page.goto('contacts/');
     const chips = page.locator('#ps-suggest [data-q]');
@@ -167,7 +177,7 @@ test.describe('חיפוש בעמוד', () => {
   test('אנשי קשר: שורת תתי-היחידות מוצגת במלואה גם ב-320px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('contacts/');
-    const clipped = await page.evaluate(() => [...document.querySelectorAll('.prow .row .s')].filter((s) => s.scrollHeight > s.clientHeight + 1).length);
+    const clipped = await page.evaluate(() => [...document.querySelectorAll('.prow .row .t')].filter((s) => s.scrollHeight > s.clientHeight + 1).length);
     expect(clipped).toBe(0);
   });
 
