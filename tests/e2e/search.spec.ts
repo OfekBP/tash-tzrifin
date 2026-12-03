@@ -138,11 +138,11 @@ test.describe('חיפוש בעמוד', () => {
     await expect(page).not.toHaveURL(/[?&]q=/); // הכתובת מתעדכנת רגע אחרי ההקלדה
     await page.locator('h1').click(); // יוצאים מהשדה: הצעות החיפוש נסגרות ומפנות את שורת הנושאים
     await expect(page.locator('#ps-suggest')).toBeHidden();
-    await page.locator('[data-cat="holidays"]').click();
-    await expect(page).toHaveURL(/[?&]cat=holidays/);
+    await page.locator('[data-cat="family"]').click();
+    await expect(page).toHaveURL(/[?&]cat=family/);
     const filtered = await page.locator('#list > a:not([hidden])').count();
     await page.reload();
-    await expect(page.locator('[data-cat="holidays"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-cat="family"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#list > a:not([hidden])')).toHaveCount(filtered);
   });
 

@@ -131,7 +131,7 @@ test.describe('צילום סגנונות', () => {
     await snap(page, 'state-rights-empty');
     await page.locator('#q').fill('');
     await page.locator('h1').click();
-    await page.locator('[data-cat="holidays"]').click();
+    await page.locator('[data-cat="family"]').click();
     await snap(page, 'state-rights-chip');
   });
 
