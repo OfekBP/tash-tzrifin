@@ -6,7 +6,7 @@ import { inline, plain } from '../lib/md';
 
 const terms = (await getCollection('glossary')).sort((a, b) => a.data.term.localeCompare(b.data.term, 'he'));
 ---
-<Base title="מילון מושגים" lead="המילים של עולם הת״ש, בלי ז׳רגון" back="/guides/" description="מילון מושגי ת״ש לחיילי חובה">
+<Base title="מילון מושגים" lead="המילים של עולם הת״ש" back="/guides/" description="מילון מושגי ת״ש לחיילי חובה">
   <PageSearch slot="head" placeholder="חיפוש מושג: תשמ״ש, הלנה…" label="חיפוש במילון" suggestions={terms.slice(0, 4).map((t) => t.data.term)} />
   <dl class="group gloss" id="list">
     {terms.map((t) => (
