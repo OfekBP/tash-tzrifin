@@ -207,3 +207,21 @@ base('מסך הפתיחה מופיע פעם אחת בכניסה, ונעלם תו
   await page.goto('rights/');
   await expect(html).not.toHaveClass(/splash-on/);
 });
+
+test('סרטון ההסבר: נפתח מסימן השאלה בדף הבית, ולא נטען לפני הלחיצה', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('app-intro')) asked.push(r.url()); });
+  await page.goto('./');
+  await page.locator('.help-btn').click();
+  const watch = page.locator('.tour-video');
+  await expect(watch).toBeVisible();
+  expect(asked).toEqual([]);
+  await watch.click();
+  await expect(page.locator('.tour-player video')).toHaveAttribute('src', /videos\/app-intro\/intro\.mp4$/);
+  await expect(page.locator('.tour-card')).toBeHidden();
+  await page.locator('.tour-back').click();
+  await expect(page.locator('.tour-player')).toHaveCount(0);
+  await expect(page.locator('.tour-card')).toBeVisible();
+  await page.locator('.tour-next').click();
+  await expect(watch).toBeHidden();
+});

@@ -2074,3 +2074,11 @@ details.acc > summary > :is(h2, h3) { margin: 0; font: inherit; color: inherit; 
 .notice.key { margin: 0 0 var(--s4); color: var(--dark); font-weight: 700; }
 
 .avatar svg { width: 24px; height: 24px; }
+
+/* סרטון ההסבר בתוך ההדרכה של דף הבית (חזרה: התג pre-intro-video) */
+.tour-video { display: flex; align-items: center; justify-content: center; gap: var(--s2); width: 100%; min-height: 46px; margin-top: var(--s3); border: 0; border-radius: 999px; background: var(--lav-a); color: var(--dark); font: 700 16px/1 var(--display); cursor: pointer; }
+.tour-video[hidden], .tour-card[hidden] { display: none; }
+.tour-video svg { width: 18px; height: 18px; }
+.tour-player { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s4); }
+.tour-player video { width: min(100%, 360px, calc((100vh - 110px) * 9 / 16)); width: min(100%, 360px, calc((100dvh - 110px) * 9 / 16)); height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; }
+.tour-back { min-height: 46px; padding-inline: var(--s5); border: 0; border-radius: 999px; background: #fff; color: var(--dark); font: 700 16px/1 var(--display); cursor: pointer; }

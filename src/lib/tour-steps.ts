@@ -2,14 +2,15 @@
  * טקסטי ההדרכה לכל עמוד. לעריכה: משנים כאן כותרת/טקסט.
  * sel: בורר CSS של מה שמדגישים (כמה אלמנטים = מסגרת אחת סביב כולם). בלי sel: כרטיס במרכז המסך. all: להדגיש את כל ההתאמות (בלי זה רק את הראשונה).
  */
-export type Step = { sel?: string; all?: boolean; title: string; text: string };
+/** video: כפתור צפייה בסרטון. הקובץ ותמונת הפתיחה (אותו שם, ‎.webp) בתיקיית public, ונטענים רק בלחיצה. */
+export type Step = { sel?: string; all?: boolean; title: string; text: string; video?: { file: string; label: string } };
 
 const search: Step = { sel: '.ps .searchbar', title: 'חיפוש בעמוד', text: 'מקלידים, והרשימה מסתננת מיד. אפשר גם ללחוץ בשדה הריק ולבחור אחת מההצעות.' };
 const back: Step = { sel: '.topbar [data-back]', title: 'חזרה', text: 'החץ מחזיר לעמוד הקודם.' };
 
 export const tours: Record<string, Step[]> = {
   home: [
-    { title: 'ברוכים הבאים', text: 'כאן מוצאים מה מגיע לכם, אילו מסמכים צריך ולמי פונים. נעשה סיור קצר ונראה איפה כל דבר.' },
+    { title: 'ברוכים הבאים', text: 'כאן מוצאים מה מגיע לכם, אילו מסמכים צריך ולמי פונים. נעשה סיור קצר ונראה איפה כל דבר.', video: { file: 'videos/app-intro/intro.mp4', label: 'צפייה בסרטון ההסבר (0:27)' } },
     { sel: '.bento .tile.wide', title: 'זכויות והטבות', text: 'מי זכאי, אילו מסמכים מכינים ואיך מגישים בקשה.' },
     { sel: '.bento a[href$="/guides/"], .bento a[href$="/contacts/"]', all: true, title: 'מדריכים ואנשי קשר', text: 'הדרכות להפקת אישורים ולהגשת בקשה, והמש״קית של היחידה שלכם.' },
     { sel: '.bento a[href$="/faq/"], .bento a[href$="/guide-me/"]', all: true, title: 'לא בטוחים?', text: 'בשאלות הנפוצות יש תשובות קצרות. "מאיפה מתחילים?" הוא שאלון קצר שמכוון אתכם.' },

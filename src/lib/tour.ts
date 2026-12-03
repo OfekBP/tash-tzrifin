@@ -49,6 +49,7 @@ export function startTour(page: string, opener: HTMLElement) {
     <div class="tour-card">
       <div class="tour-top"><span class="tour-count"></span><button type="button" class="tour-x">דילוג</button></div>
       <div aria-live="polite"><h2 id="tour-title"></h2><p id="tour-text"></p></div>
+      <button type="button" class="tour-video" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span></span></button>
       <div class="tour-dots" aria-hidden="true">${steps.map(() => '<i></i>').join('')}</div>
       <div class="tour-nav"><button type="button" class="tour-next"></button><button type="button" class="tour-prev">הקודם</button></div>
     </div>`;
@@ -60,11 +61,14 @@ export function startTour(page: string, opener: HTMLElement) {
   const next = $<HTMLButtonElement>('.tour-next');
   const prev = $<HTMLButtonElement>('.tour-prev');
   const dots = [...dlg.querySelectorAll<HTMLElement>('.tour-dots i')];
+  const watch = $<HTMLButtonElement>('.tour-video');
+  let player: HTMLElement | null = null;
 
   // גובה ההדגשה המרבי, כך שתמיד נשאר מקום לכרטיס ההסבר מתחתיה
   const maxSpot = () => Math.min(innerHeight * 0.5, Math.max(72, innerHeight - card.offsetHeight - 90));
 
   function place() {
+    if (player) return;
     const els = targets(steps[i]);
     const vw = document.documentElement.clientWidth;
     const vh = innerHeight;
@@ -94,6 +98,8 @@ export function startTour(page: string, opener: HTMLElement) {
     $('#tour-title').textContent = s.title;
     $('#tour-text').textContent = s.text;
     prev.hidden = i === 0;
+    watch.hidden = !s.video;
+    if (s.video) watch.querySelector('span')!.textContent = s.video.label;
     next.textContent = i === steps.length - 1 ? 'סיום' : 'הבא';
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
     const els = targets(s);
@@ -105,6 +111,30 @@ export function startTour(page: string, opener: HTMLElement) {
     }
     place();
     next.focus({ preventScroll: true });
+  }
+
+  /** הסרטון מחליף את כרטיס ההסבר. הקובץ מתבקש רק כאן, כך שמי שלא לוחץ לא מוריד כלום */
+  function play(file: string) {
+    const src = import.meta.env.BASE_URL.replace(/\/?$/, '/') + file;
+    player = document.createElement('div');
+    player.className = 'tour-player';
+    player.innerHTML = '<video controls playsinline autoplay width="540" height="960" aria-label="סרטון הסבר על האפליקציה"></video><button type="button" class="tour-back">חזרה להדרכה</button>';
+    const v = player.querySelector('video')!;
+    v.poster = src.replace(/\.mp4$/, '.webp');
+    v.src = src;
+    player.querySelector('button')!.addEventListener('click', () => {
+      player!.remove();
+      player = null;
+      card.hidden = false;
+      place();
+      watch.focus({ preventScroll: true });
+    });
+    card.hidden = true;
+    spot.style.cssText = `top:${innerHeight / 2}px;left:${innerWidth / 2}px;width:0;height:0;border-width:0;transition:none`;
+    dlg.append(player);
+    // אם הדפדפן חוסם ניגון אוטומטי, נשאר כפתור ההפעלה של הנגן
+    v.play()?.catch(() => {});
+    v.focus({ preventScroll: true });
   }
 
   const close = () => {
@@ -120,11 +150,13 @@ export function startTour(page: string, opener: HTMLElement) {
 
   next.addEventListener('click', () => (i === steps.length - 1 ? close() : show(i + 1)));
   prev.addEventListener('click', () => show(i - 1));
+  watch.addEventListener('click', () => play(steps[i].video!.file));
   $('.tour-x').addEventListener('click', close);
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   dlg.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
   // בכתיבה מימין לשמאל: החץ השמאלי מקדם
   dlg.addEventListener('keydown', (e) => {
+    if (player) return; // בנגן החצים שייכים לסרטון
     if (e.key === 'ArrowLeft' && i < steps.length - 1) show(i + 1);
     else if (e.key === 'ArrowRight' && i > 0) show(i - 1);
   });
