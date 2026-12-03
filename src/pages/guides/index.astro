@@ -8,12 +8,13 @@ const guides = (await visible('guides')).sort((a, b) => a.data.order - b.data.or
 const links = await visible('links');
 const tashLink = links.find((l) => l.id === 'tash-btouch');
 const banksRow = { t: 'אישורים מהבנק', s: 'ריכוז יתרות, עו״ש, פירוט אשראי ואישור בעלות חשבון', k: 'בנק לאומי הפועלים דיסקונט מזרחי תדפיס אישור בעלות חשבון מסמכים כלכליים' };
+// שורת הבנקים יושבת בין מדריכי ת״ש בטאצ׳ למדריך המפקדים
+const rows = [...guides.filter((g) => g.data.order < 5), null, ...guides.filter((g) => g.data.order >= 5)];
 ---
 <Base title="מדריכים וכלים" lead="ארגז כלים לעשייה בפועל" description="מדריכים פרקטיים לחייל: אישורים מהבנק, ת״ש בטאצ׳ ועוד">
   <PageSearch slot="head" placeholder="חיפוש מדריך: בנק, ת״ש בטאצ׳…" label="חיפוש במדריכים" suggestions={['בנק', 'ת״ש בטאצ׳', 'מסמכים', 'הגשת בקשה']} />
   <div class="group" id="list">
-    {guides.map((g) => (
-      <>
+    {rows.map((g) => g ? (
       <a class="row" href={href(`/guides/${g.id}/`)} data-search={`${g.data.title}|${g.data.keywords.join(' ')}|${g.data.summary}`}>
         <span class="dot tint"><Icon name="doc" /></span>
         <span class="tx">
@@ -22,23 +23,21 @@ const banksRow = { t: 'אישורים מהבנק', s: 'ריכוז יתרות, ע
         </span>
         <Icon name="chevron" class="chev" />
       </a>
-      {g.id === 'financial-documents' ? (
-        <a class="row" href={href('/guides/banks/')} data-search={`${banksRow.t}|${banksRow.k}|${banksRow.s}`}>
-          <span class="dot tint"><Icon name="doc" /></span>
-          <span class="tx"><span class="t" data-hl>{banksRow.t}</span><span class="s" data-hl>{banksRow.s}</span></span>
-          <Icon name="chevron" class="chev" />
-        </a>
-      ) : null}
-      </>
+    ) : (
+      <a class="row" href={href('/guides/banks/')} data-search={`${banksRow.t}|${banksRow.k}|${banksRow.s}`}>
+        <span class="dot tint"><Icon name="doc" /></span>
+        <span class="tx"><span class="t" data-hl>{banksRow.t}</span><span class="s" data-hl>{banksRow.s}</span></span>
+        <Icon name="chevron" class="chev" />
+      </a>
     ))}
     <a class="row" href={href('/faq/')} data-search="שאלות נפוצות|שאלות תשובות שאלה|תשובות קצרות לשאלות שחוזרות">
       <span class="dot tint"><Icon name="doc" /></span>
       <span class="tx"><span class="t" data-hl>שאלות נפוצות</span><span class="s" data-hl>תשובות קצרות לשאלות שחוזרות</span></span>
       <Icon name="chevron" class="chev" />
     </a>
-    <a class="row" href={href('/glossary/')} data-search="מילון מושגים|הסבר מושג פירוש מילה|הת״ש, תשמ״ש, הלנה, ריכוז יתרות ועוד">
+    <a class="row" href={href('/glossary/')} data-search="מילון מושגים|הסבר מושג פירוש מילה|הת״ש, תשמ״ש, הלנה ועוד">
       <span class="dot tint"><Icon name="doc" /></span>
-      <span class="tx"><span class="t" data-hl>מילון מושגים</span><span class="s" data-hl>הת״ש, תשמ״ש, הלנה, ריכוז יתרות ועוד</span></span>
+      <span class="tx"><span class="t" data-hl>מילון מושגים</span><span class="s" data-hl>הת״ש, תשמ״ש, הלנה ועוד</span></span>
       <Icon name="chevron" class="chev" />
     </a>
     {!guides.some((g) => g.id === 'tash-btouch') && tashLink ? (
