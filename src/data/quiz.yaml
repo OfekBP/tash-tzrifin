@@ -9,66 +9,33 @@
   questions:
     - q: האם אתם רוצים לעבוד כדי לסייע לעצמכם?
       options:
-        - { label: כן, add: [private-work-permit, special-leave] }
+        - { label: כן, add: [private-work-permit] }
         - { label: לא, add: [] }
     - q: האם גם המשפחה שלכם במצוקה כלכלית?
       options:
-        - { label: כן, add: [family-payments, early-release-personal] }
+        - { label: כן, add: [family-payments] }
         - { label: לא, add: [] }
     - q: האם תרצו ליווי בהתנהלות כלכלית?
       options:
         - { label: כן, add: [financial-education] }
         - { label: לא, add: [] }
-- id: home
-  label: קושי בבית או במשפחה
-  order: 2
-  base: [service-relief]
-  questions:
-    - q: האם אתם גרים בבית ההורים?
-      options:
-        - { label: כן, add: [] }
-        - { label: לא, add: [assistance-eligible, lone-soldier] }
-    - q: יש בבית בעיה רפואית, כלכלית או סוציאלית קשה?
-      options:
-        - { label: כן, add: [early-release-personal, family-payments] }
-        - { label: לא, add: [] }
-    - q: אתם באוכלוסייה שזכאית להקלה מובנית (למשל יתומים, הורים לילד, בן יחיד)?
-      options:
-        - { label: כן או לא בטוח, add: [built-in-relief] }
-        - { label: לא, add: [] }
-- id: living
-  label: קשה לי לגור בבית
-  order: 3
-  base: [housing]
-  questions:
-    - q: מה הסיבה?
-      options:
-        - { label: נתק או קשר מורכב עם ההורים, add: [lone-soldier, assistance-eligible, military-housing] }
-        - { label: מרחק או צפיפות, add: [military-housing] }
-        - { label: אני שוכר דירה, add: [rent] }
 - id: work
   label: אני צריך לעבוד
-  order: 4
+  order: 2
   base: [private-work-permit]
   questions:
     - q: האם אתם במצוקה כלכלית?
       options:
-        - { label: כן, add: [special-leave, financial-aid] }
+        - { label: כן, add: [financial-aid] }
         - { label: לא, add: [] }
-- id: leave
-  label: אני צריך חופשה או יום סידורים
-  order: 5
-  base: [special-leave]
-  questions:
-    - q: מה הצורך?
-      options:
-        - { label: כלכלי, add: [private-work-permit, financial-aid] }
-        - { label: חתונה או לידה, add: [married-soldier] }
-        - { label: סידורים אישיים, add: [errands-day] }
-        - { label: ביקור הורים בחו״ל, add: [lone-soldier, lone-flights] }
+- id: errands
+  label: אני זכאי ליום סידורים?
+  order: 3
+  base: [errands-day]
+  questions: []
 - id: lone
   label: אני חייל בודד או זכאי סיוע
-  order: 6
+  order: 4
   base: [lone-soldier, assistance-eligible]
   questions:
     - q: מה מעניין אתכם?
@@ -78,7 +45,7 @@
         - { label: לקראת שחרור, add: [lone-release] }
 - id: family
   label: אני נשוי או הורה לילדים
-  order: 7
+  order: 5
   base: [married-soldier]
   questions:
     - q: מה תרצו לבדוק?
@@ -86,28 +53,23 @@
         - { label: תשלומי משפחה, add: [family-payments] }
         - { label: שכר דירה, add: [rent] }
         - { label: הקלות בתנאי שירות, add: [built-in-relief] }
-- id: release
-  label: אני רוצה לקצר את השירות
-  order: 8
-  base: [early-release-personal, early-release-admin]
-  questions: []
 - id: health
   label: טיפולי שיניים
-  order: 9
+  order: 6
   base: [dental]
   questions: []
 - id: student
   label: אני עתודאי
-  order: 10
+  order: 7
   base: [atudaim]
   questions: []
 - id: docs
   label: אני צריך עזרה עם מסמכים
-  order: 11
+  order: 8
   base: []
   questions: []
 - id: other
   label: נושא אחר
-  order: 12
+  order: 9
   base: []
   questions: []
