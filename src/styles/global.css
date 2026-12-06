@@ -2094,7 +2094,8 @@ details.acc > summary > :is(h2, h3) { margin: 0; font: inherit; color: inherit; 
 .tile-s { font-size: 13.5px; line-height: 1.35; color: var(--ink-soft); }
 .tiles-logo { display: flex; justify-content: center; padding: var(--s4); margin-bottom: var(--s2); border-radius: var(--r-md); background: #fff; }
 .tiles-logo img { width: auto; height: 52px; }
-.tile-logo { width: auto; height: 30px; margin-block: 11px; }
+.dot.logo { background: transparent; }
+.dot.logo img { width: auto; height: 46px; }
 .dot.tint.b-whatsapp { background: #25d366; color: #fff; }
 .dot.tint.b-telegram { background: #229ed9; color: #fff; }
 .dot.tint.b-instagram { background: linear-gradient(45deg, #f9a03f, #e1306c 55%, #7b3fc4); color: #fff; }

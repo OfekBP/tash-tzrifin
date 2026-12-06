@@ -40,7 +40,7 @@ const { intro, parts } = splitSections(entry.body);
       <div class="tiles">
         {g.items.map((x) => (
           <a class="tile" href={x.url} target={/^(tel|mailto):/.test(x.url) ? undefined : '_blank'} rel="noopener">
-            {x.logo ? <img class="tile-logo" src={href(x.logo)} alt="" width="117" height="30" /> : <span class={`dot tint b-${x.icon}`}><Icon name={x.icon} /></span>}
+            {x.logo ? <span class="dot logo"><img src={href(x.logo)} alt="" width="35" height="46" /></span> : <span class={`dot tint b-${x.icon}`}><Icon name={x.icon} /></span>}
             <span class="tile-t">{x.label}</span>
             {x.note ? <span class="tile-s">{x.note}</span> : null}
           </a>

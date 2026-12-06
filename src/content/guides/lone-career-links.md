@@ -9,8 +9,8 @@ tiles:
   - title: "בקשות והגשה"
     items:
       - { label: "בקשה לשכר דירה עד 12,000 ₪", icon: home, url: "https://www.hachvana.mod.gov.il/ExtraBenefits/SingleSolders/Pages/Rent.aspx", note: "בקשה לאגף והקרן" }
-      - { label: "בקשה להשתתפות בשכר דירה בשנה השנייה", icon: doc, url: "https://mofet-frontend.wiz.digital.idf.il/m/UUCSEARBGJ", note: "תא דיור קבע" }
-      - { label: "בקשה לליווי כלכלי", icon: doc, url: "https://mofet-frontend.wiz.digital.idf.il/m/KULKM7NT9R", note: "ליווי פיננסי ללא הוכחת מצוקה" }
+      - { label: "טופס החזר הוצאות מעבר דירה", icon: truck, url: "https://mofet-frontend.wiz.digital.idf.il/m/UUCSEARBGJ", note: "נספח הוצאות נלוות, עד 1,000 ₪" }
+      - { label: "טופס הובלת דירה", icon: truck, url: "https://mofet-frontend.wiz.digital.idf.il/m/KULKM7NT9R", note: "נספח הובלה, תא דיור קבע" }
   - title: "מוקד מרכז בודדים"
     items:
       - { label: "טלפון 1111", icon: phone, url: "tel:1111", note: "שלוחה 2 ואז 7" }
