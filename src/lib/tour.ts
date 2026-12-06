@@ -30,7 +30,8 @@ const isFixed = (el: HTMLElement) => {
   return false;
 };
 
-export function startTour(page: string, opener: HTMLElement) {
+/** extra: כפתור טקסט נוסף מתחת לכפתורי הניווט. לחיצה עליו מפעילה את הפעולה וסוגרת את ההדרכה */
+export function startTour(page: string, opener: HTMLElement, extra?: { label: string; run: () => void }) {
   if (document.querySelector('dialog.tour')) return;
   const usable = (s: Step) => !s.sel || targets(s).length > 0;
   let steps = (tours[page] ?? tours.other).filter(usable);
@@ -52,6 +53,7 @@ export function startTour(page: string, opener: HTMLElement) {
       <button type="button" class="tour-video" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span></span></button>
       <div class="tour-dots" aria-hidden="true">${steps.map(() => '<i></i>').join('')}</div>
       <div class="tour-nav"><button type="button" class="tour-prev">הקודם</button><button type="button" class="tour-next"></button></div>
+      ${extra ? '<button type="button" class="tour-extra"></button>' : ''}
     </div>`;
   document.body.append(dlg);
 
@@ -152,6 +154,11 @@ export function startTour(page: string, opener: HTMLElement) {
   prev.addEventListener('click', () => show(i - 1));
   watch.addEventListener('click', () => play(steps[i].video!.file));
   $('.tour-x').addEventListener('click', close);
+  if (extra) {
+    const ex = $<HTMLButtonElement>('.tour-extra');
+    ex.textContent = extra.label;
+    ex.addEventListener('click', () => { extra.run(); close(); });
+  }
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   dlg.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
   // בכתיבה מימין לשמאל: החץ השמאלי מקדם

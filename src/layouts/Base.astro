@@ -251,7 +251,7 @@ const tabs = [
   openTarget();
   addEventListener('hashchange', openTarget);
 
-  // מי שנכנס מהדפדפן ולא מהאפליקציה שבמסך הבית: כפתור קטן שמראה איך מוסיפים. אחרי שפתח את ההוראות פעם אחת הוא נעלם
+  // מי שנכנס מהדפדפן ולא מהאפליקציה שבמסך הבית: כפתור קטן שמראה איך מוסיפים. הוא נעלם רק אחרי ״לא להציג שוב״
   const a2hs = document.querySelector<HTMLButtonElement>('.a2hs-btn');
   const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
   let a2hsDone = false;
@@ -259,10 +259,14 @@ const tabs = [
   if (a2hs && !standalone && !a2hsDone && /iphone|ipad|android/i.test(navigator.userAgent)) {
     a2hs.hidden = false;
     a2hs.addEventListener('click', async () => {
-      try { localStorage.setItem('a2hs', '1'); } catch { /* ממשיכים */ }
       const { startTour } = await import('../lib/tour');
-      startTour(/android/i.test(navigator.userAgent) ? 'install-android' : 'install-ios', a2hs);
-      a2hs.hidden = true;
+      startTour(/android/i.test(navigator.userAgent) ? 'install-android' : 'install-ios', a2hs, {
+        label: 'לא להציג שוב',
+        run: () => {
+          try { localStorage.setItem('a2hs', '1'); } catch { /* ממשיכים */ }
+          a2hs.hidden = true;
+        },
+      });
     });
   }
 

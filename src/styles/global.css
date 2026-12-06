@@ -2120,3 +2120,4 @@ details.acc > summary > :is(h2, h3) { margin: 0; font: inherit; color: inherit; 
 .hero-bar .a2hs-btn { width: 44px; padding: 0; justify-content: center; }
 .hero-bar .a2hs-btn span { display: none; }
 .hero-bar:has(.a2hs-btn:not([hidden])) .unit-mark { position: static; margin-inline: 0; transform: none; }
+.tour-extra { display: block; width: 100%; min-height: 44px; margin-top: var(--s2); border: 0; background: none; color: #5d6b94; font: 600 14px/1 var(--display); cursor: pointer; }
