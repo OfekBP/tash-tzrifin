@@ -57,16 +57,13 @@ test.describe('כפתור הוספה למסך הבית', () => {
     await ctx.close();
   });
 
-  test('אחרי ״לא להציג שוב״: לא מוצג יותר', async ({ browser }) => {
-    const ctx = await browser.newContext({ userAgent: ANDROID, viewport: { width: 375, height: 812 } });
+  test('נפתחות ההוראות, והחלון בלי כפתור ״לא להציג שוב״', async ({ browser }) => {
+    const ctx = await browser.newContext({ userAgent: IPHONE, viewport: { width: 375, height: 812 } });
     const page = await ctx.newPage();
     await page.goto('/tash-tzrifin/');
     await page.locator('.a2hs-chip').click();
-    await page.locator('.tour-extra').click();
-    await expect(page.locator('.a2hs-chip')).toBeHidden();
-    await page.reload();
-    await page.waitForTimeout(400);
-    await expect(page.locator('.a2hs-chip')).toBeHidden();
+    await expect(page.locator('dialog.tour')).toBeVisible();
+    await expect(page.locator('.tour-extra')).toHaveCount(0);
     await ctx.close();
   });
 

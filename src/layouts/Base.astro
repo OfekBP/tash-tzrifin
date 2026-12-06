@@ -258,7 +258,7 @@ const tabs = [
   openTarget();
   addEventListener('hashchange', openTarget);
 
-  // מי שנכנס מהדפדפן ולא מהאפליקציה שבמסך הבית: כפתור קטן שמראה איך מוסיפים. הוא נעלם רק אחרי ״לא להציג שוב״
+  // מי שנכנס מהדפדפן ולא מהאפליקציה שבמסך הבית: כפתור קטן שמראה איך מוסיפים. הוא נעלם אחרי שההתקנה הושלמה
   const ua = navigator.userAgent;
   const a2hs = document.querySelector<HTMLButtonElement>('.a2hs-btn, .a2hs-chip');
   // רק מי שפתח מהדפדפן: לא כשהאתר נפתח מסמל במסך הבית (אייפון, אנדרואיד, או התקנה כאפליקציה)
@@ -295,7 +295,7 @@ const tabs = [
       const { startTour } = await import('../lib/tour');
       const inApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|Telegram|; wv\)/i.test(ua);
       const page = inApp ? 'install-inapp' : /android/i.test(ua) ? 'install-android' : 'install-ios';
-      startTour(page, a2hs, { label: 'לא להציג שוב', run: finish });
+      startTour(page, a2hs);
     });
   }
 
