@@ -1,20 +1,21 @@
 ---
-title: "איגרת בודד בקבע"
-lead: "הטבות, בקשות וקישורים במקום אחד"
+title: "איגרת בודדים בקבע"
+logo: /logos/hachvana.webp
+lead: "הטבות ובקשות במקום אחד"
 summary: "דיור, החזרים, ליווי כלכלי, מימון טיסה וחופשה מיוחדת לבודד בקבע"
 order: 7
 keywords: ["בודד", "קבע", "איגרת", "שכר דירה", "בית החייל", "מימון טיסה", "הובלה", "ליווי כלכלי", "תא דיור קבע", "מופת"]
 tiles:
   - title: "בקשות והגשה"
     items:
-      - { label: "שכר דירה עד 12,000 ₪", icon: home, url: "https://www.hachvana.mod.gov.il/ExtraBenefits/SingleSolders/Pages/Rent.aspx", note: "בקשה לאגף והקרן" }
-      - { label: "טופס בקשה במופת (1)", icon: doc, url: "https://mofet-frontend.wiz.digital.idf.il/m/UUCSEARBGJ", note: "תא דיור קבע" }
-      - { label: "טופס בקשה במופת (2)", icon: doc, url: "https://mofet-frontend.wiz.digital.idf.il/m/KULKM7NT9R", note: "תא דיור קבע" }
+      - { label: "בקשה לשכר דירה עד 12,000 ₪", icon: home, url: "https://www.hachvana.mod.gov.il/ExtraBenefits/SingleSolders/Pages/Rent.aspx", note: "בקשה לאגף והקרן" }
+      - { label: "בקשה להשתתפות בשכר דירה בשנה השנייה", icon: doc, url: "https://mofet-frontend.wiz.digital.idf.il/m/UUCSEARBGJ", note: "תא דיור קבע" }
+      - { label: "בקשה לליווי כלכלי", icon: doc, url: "https://mofet-frontend.wiz.digital.idf.il/m/KULKM7NT9R", note: "ליווי פיננסי ללא הוכחת מצוקה" }
   - title: "מוקד מרכז בודדים"
     items:
       - { label: "טלפון 1111", icon: phone, url: "tel:1111", note: "שלוחה 2 ואז 7" }
-      - { label: "וואטסאפ", icon: chat, url: "https://wa.me/972529159282", note: "052-9159282" }
-      - { label: "אינסטגרם", icon: camera, url: "https://www.instagram.com/bodedim.idf/", note: "bodedim.idf" }
+      - { label: "וואטסאפ", icon: whatsapp, url: "https://wa.me/972529159282", note: "052-9159282" }
+      - { label: "אינסטגרם", icon: instagram, url: "https://www.instagram.com/bodedim.idf/", note: "bodedim.idf" }
 status: approved
 approvedBy: "אופק בן פורת"
 approvedOn: 2026-12-06

@@ -148,8 +148,9 @@ const guides = defineCollection({
         })
         .optional(),
       /** איגרת אינטראקטיבית: קבוצות של כרטיסי אייקון, כל כרטיס מוביל לקישור */
+      logo: z.string().optional(), // לוגו בראש האיגרת (נתיב תחת public)
       tiles: z
-        .array(z.object({ title: z.string(), items: z.array(z.object({ label: z.string(), note: z.string().optional(), url: z.string(), icon: z.string() })).min(1) }))
+        .array(z.object({ title: z.string(), items: z.array(z.object({ label: z.string(), note: z.string().optional(), url: z.string(), icon: z.string(), logo: z.string().optional() })).min(1) }))
         .default([]),
       sources: z.array(source).default([]),
       ...approvalFields,
