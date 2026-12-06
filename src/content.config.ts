@@ -147,6 +147,10 @@ const guides = defineCollection({
           remember: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
         })
         .optional(),
+      /** איגרת אינטראקטיבית: קבוצות של כרטיסי אייקון, כל כרטיס מוביל לקישור */
+      tiles: z
+        .array(z.object({ title: z.string(), items: z.array(z.object({ label: z.string(), note: z.string().optional(), url: z.string(), icon: z.string() })).min(1) }))
+        .default([]),
       sources: z.array(source).default([]),
       ...approvalFields,
     })

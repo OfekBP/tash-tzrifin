@@ -32,6 +32,21 @@ const { intro, parts } = splitSections(entry.body);
     )
   ) : null}
 
+  {d.tiles.map((g) => (
+    <section class="tiles-sec">
+      <h2 class="section">{g.title}</h2>
+      <div class="tiles">
+        {g.items.map((x) => (
+          <a class="tile" href={x.url} target={/^(tel|mailto):/.test(x.url) ? undefined : '_blank'} rel="noopener">
+            <span class="dot tint"><Icon name={x.icon} /></span>
+            <span class="tile-t">{x.label}</span>
+            {x.note ? <span class="tile-s">{x.note}</span> : null}
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
   {intro ? <div class="prose" style="margin-top: var(--s5)" set:html={intro} /> : null}
 
   {d.videos.length > 0 ? (

@@ -2083,3 +2083,12 @@ details.acc > summary > :is(h2, h3) { margin: 0; font: inherit; color: inherit; 
 .tour-player { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s4); }
 .tour-player video { width: min(100%, 360px, calc((100vh - 110px) * 9 / 16)); width: min(100%, 360px, calc((100dvh - 110px) * 9 / 16)); height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; }
 .tour-back { min-height: 46px; padding-inline: var(--s5); border: 0; border-radius: 999px; background: #fff; color: var(--dark); font: 700 16px/1 var(--display); cursor: pointer; }
+
+/* איגרות אינטראקטיביות במדריכים: כרטיסי אייקון שמובילים לקישור */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--s2); min-height: 112px; padding: var(--s4) var(--s3); border-radius: var(--r-md); background: #fff; color: inherit; text-align: center; text-decoration: none; transition: background 0.2s var(--ease), transform 0.2s var(--ease); }
+.tile:active { background: var(--sky); transform: scale(0.98); }
+.tile .dot { width: 52px; height: 52px; }
+.tile .dot svg { width: 26px; height: 26px; }
+.tile-t { font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.3; }
+.tile-s { font-size: 13.5px; line-height: 1.35; color: var(--ink-soft); }
