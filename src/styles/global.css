@@ -2120,7 +2120,11 @@ details.acc > summary > :is(h2, h3) { margin: 0; font: inherit; color: inherit; 
 .a2hs-btn { flex: none; gap: 6px; min-height: 44px; padding-inline: 12px 14px; border-radius: 999px; }
 .a2hs-btn:active { background: #fff; transform: scale(0.95); }
 /* בבית: בפינה הימנית העליונה, בלי להזיז את שאר הכותרת */
-.a2hs-chip { position: absolute; top: calc(env(safe-area-inset-top) + 50%); inset-inline-start: max(var(--s3), env(safe-area-inset-right)); transform: translateY(-50%); z-index: 2; flex-direction: column; gap: 2px; width: 66px; min-height: 48px; padding: 4px; border-radius: 16px; font-size: 10.5px; text-align: center; white-space: nowrap; animation: a2hs-in 0.5s var(--ease) 1.2s backwards; }
-.a2hs-chip:active { background: #fff; transform: translateY(-50%) scale(0.94); }
-@keyframes a2hs-in { from { opacity: 0; transform: translateY(-50%) scale(0.8); } }
+/* בבית: בצד הימני, באותו גודל וגובה כמו סימן השאלה והחיפוש יחד בצד השמאלי (40 + 6 + 40) */
+.a2hs-chip { position: absolute; top: calc(env(safe-area-inset-top) + (var(--header-h) - 40px) / 2); inset-inline-start: max(var(--s3), env(safe-area-inset-right)); z-index: 2; gap: 5px; width: 86px; height: 40px; padding: 0 6px; border-radius: 20px; font-size: 10.5px; line-height: 1.15; text-align: start; white-space: nowrap; animation: a2hs-in 0.5s var(--ease) 1.2s backwards; }
+.a2hs-chip svg { width: 17px; height: 17px; }
+.a2hs-chip:active { background: #fff; transform: scale(0.95); }
+@keyframes a2hs-in { from { opacity: 0; transform: scale(0.85); } }
+/* מסך צר (320): אין מקום לרוחב המלא בלי לגעת בלוגואים, אז בלי הסמל */
+@media (max-width: 359px) { .a2hs-chip { width: 66px; justify-content: center; } .a2hs-chip svg { display: none; } .a2hs-chip span { text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .a2hs-chip { animation: none; } }
