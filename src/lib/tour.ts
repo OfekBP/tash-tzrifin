@@ -51,7 +51,7 @@ export function startTour(page: string, opener: HTMLElement) {
       <div aria-live="polite"><h2 id="tour-title"></h2><p id="tour-text"></p></div>
       <button type="button" class="tour-video" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span></span></button>
       <div class="tour-dots" aria-hidden="true">${steps.map(() => '<i></i>').join('')}</div>
-      <div class="tour-nav"><button type="button" class="tour-next"></button><button type="button" class="tour-prev">הקודם</button></div>
+      <div class="tour-nav"><button type="button" class="tour-prev">הקודם</button><button type="button" class="tour-next"></button></div>
     </div>`;
   document.body.append(dlg);
 
