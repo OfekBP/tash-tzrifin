@@ -276,7 +276,14 @@ const tabs = [
   };
   addEventListener('appinstalled', finish);
   if (a2hs && !standalone && !a2hsDone && /iphone|ipad|android/i.test(ua)) {
-    a2hs.hidden = false;
+    // באנדרואיד: אם האפליקציה כבר מותקנת והאתר נפתח בכל זאת בלשונית רגילה, אין טעם להציע התקנה
+    (async () => {
+      try {
+        const apps = await (navigator as { getInstalledRelatedApps?: () => Promise<unknown[]> }).getInstalledRelatedApps?.();
+        if (apps?.length) return;
+      } catch { /* לא נתמך: מציגים */ }
+      a2hs.hidden = false;
+    })();
     a2hs.addEventListener('click', async () => {
       if (installEvt) {
         const evt = installEvt;
