@@ -8,11 +8,17 @@ export type Step = { sel?: string; all?: boolean; title: string; text: string; v
 const search: Step = { sel: '.ps .searchbar', title: 'חיפוש בעמוד', text: 'מקלידים, והרשימה מסתננת מיד. אפשר גם ללחוץ בשדה הריק ולבחור אחת מההצעות.' };
 const back: Step = { sel: '.topbar [data-back]', title: 'חזרה', text: 'החץ מחזיר לעמוד הקודם.' };
 
+const addIphone: Step = { title: 'הוספה למסך הבית: אייפון', text: 'פותחים את האתר ב-Safari, לוחצים על סמל השיתוף בתחתית המסך, בוחרים ״הוספה למסך הבית״ ואז ״הוספה״.' };
+const addAndroid: Step = { title: 'הוספה למסך הבית: אנדרואיד', text: 'פותחים את האתר ב-Chrome, לוחצים על שלוש הנקודות בפינה העליונה, בוחרים ״התקנת אפליקציה״ או ״הוספה למסך הבית״ ואז ״התקנה״.' };
+
 export const tours: Record<string, Step[]> = {
+  // הכפתור ״למסך הבית״ בכותרת: קודם ההוראות של המכשיר של המשתמש
+  'install-ios': [addIphone, addAndroid],
+  'install-android': [addAndroid, addIphone],
   home: [
     { title: 'ברוכים הבאים', text: 'כאן מוצאים מה מגיע לכם, אילו מסמכים צריך ולמי פונים. נעשה סיור קצר ונראה איפה כל דבר.', video: { file: 'videos/app-intro/intro.mp4', label: 'צפייה בסרטון ההסבר (0:27)' } },
-    { title: 'הוספה למסך הבית: אייפון', text: 'פותחים את האתר ב-Safari, לוחצים על סמל השיתוף בתחתית המסך, בוחרים ״הוספה למסך הבית״ ואז ״הוספה״.' },
-    { title: 'הוספה למסך הבית: אנדרואיד', text: 'פותחים את האתר ב-Chrome, לוחצים על שלוש הנקודות בפינה העליונה, בוחרים ״התקנת אפליקציה״ או ״הוספה למסך הבית״ ואז ״התקנה״.' },
+    addIphone,
+    addAndroid,
     { sel: '.bento .tile.wide', title: 'זכויות והטבות', text: 'מי זכאי, אילו מסמכים מכינים ואיך מגישים בקשה.' },
     { sel: '.bento a[href$="/guides/"], .bento a[href$="/contacts/"]', all: true, title: 'מדריכים ואנשי קשר', text: 'הדרכות להפקת אישורים ולהגשת בקשה, והמש״קית של היחידה שלכם.' },
     { sel: '.bento a[href$="/faq/"], .bento a[href$="/guide-me/"]', all: true, title: 'לא בטוחים?', text: 'בשאלות הנפוצות יש תשובות קצרות. "מאיפה מתחילים?" הוא שאלון קצר שמכוון אתכם.' },

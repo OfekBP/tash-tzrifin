@@ -2111,3 +2111,12 @@ details.acc > summary > :is(h2, h3) { margin: 0; font: inherit; color: inherit; 
 .gicon { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: var(--sky); color: var(--blue); }
 .gicon svg { width: 26px; height: 26px; }
 .gicon.logo img { width: 28px; height: 28px; object-fit: contain; }
+
+/* כפתור ״למסך הבית״ למי שנכנס מהדפדפן */
+.a2hs-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 12px; border: 0; border-radius: 999px; background: var(--dark); color: #fff; font: 700 13px/1 var(--display); cursor: pointer; }
+.a2hs-btn[hidden] { display: none; }
+.a2hs-btn svg { width: 18px; height: 18px; }
+.hero-bar .a2hs-btn { min-height: 40px; padding-inline: 10px; }
+.hero-bar .a2hs-btn { width: 40px; padding: 0; justify-content: center; }
+.hero-bar .a2hs-btn span { display: none; }
+.hero-bar:has(.a2hs-btn:not([hidden])) .unit-mark { position: static; margin-inline: 0; transform: none; }

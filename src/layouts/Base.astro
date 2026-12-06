@@ -97,6 +97,10 @@ const tabs = [
         )}
         <span class="grow"></span>
         {hero ? <a class="icon-btn" href={href('/search/')} aria-label="חיפוש"><Icon name="search" /></a> : null}
+        <button type="button" class="a2hs-btn" aria-label="הוספה למסך הבית" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" /><path d="M12 8v7M8.5 11.5 12 8l3.5 3.5" /></svg>
+          <span>למסך הבית</span>
+        </button>
         <button type="button" class="icon-btn help-btn" data-tour={tourPage} aria-label="הדרכה על העמוד" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8 8.8a3.3 3.3 0 1 1 4.7 3c-.9.5-1.5 1.2-1.5 2.4" /><path d="M12 18.5h.01" /></svg>
         </button>
@@ -246,6 +250,21 @@ const tabs = [
   };
   openTarget();
   addEventListener('hashchange', openTarget);
+
+  // מי שנכנס מהדפדפן ולא מהאפליקציה שבמסך הבית: כפתור קטן שמראה איך מוסיפים. אחרי שפתח את ההוראות פעם אחת הוא נעלם
+  const a2hs = document.querySelector<HTMLButtonElement>('.a2hs-btn');
+  const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+  let a2hsDone = false;
+  try { a2hsDone = localStorage.getItem('a2hs') === '1'; } catch { /* אחסון חסום: מציגים */ }
+  if (a2hs && !standalone && !a2hsDone && /iphone|ipad|android/i.test(navigator.userAgent)) {
+    a2hs.hidden = false;
+    a2hs.addEventListener('click', async () => {
+      try { localStorage.setItem('a2hs', '1'); } catch { /* ממשיכים */ }
+      const { startTour } = await import('../lib/tour');
+      startTour(/android/i.test(navigator.userAgent) ? 'install-android' : 'install-ios', a2hs);
+      a2hs.hidden = true;
+    });
+  }
 
   // הדרכה: הקוד נטען רק בלחיצה
   document.querySelector<HTMLButtonElement>('.help-btn')?.addEventListener('click', async (e) => {
