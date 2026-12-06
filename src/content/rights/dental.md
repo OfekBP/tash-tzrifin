@@ -29,7 +29,7 @@ how_to_apply:
 approver: "תא חובה במופ״ת, בצירוף המלצת רופא שיניים יחידתי"
 exceptions:
   - "מממשים תוך חצי שנה מאישור הבקשה. אחר כך האישור פג"
-related: [financial-aid, family-payments, assistance-eligible]
+related: [financial-aid, family-payments, family-payments-married, assistance-eligible]
 to_verify:
   - "עמ׳ 171: ללוחמים ״עד שישה כתרים ושתלים״ בלי ״במהלך השירות״. הובא כפי שהוא."
   - "עמ׳ 171-172: לא ברור אם מי שפונה ישירות למרפאה פטור מהאישורים הכלכליים. בדף לא נקבע."

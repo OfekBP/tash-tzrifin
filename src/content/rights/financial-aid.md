@@ -27,7 +27,7 @@ how_to_apply:
 approver: "קצינת ת״ש יחידתית"
 exceptions:
   - "תווים: כל זכאות בתוקף 60 יום מההזנה. יתרה שלא נוצלה נמחקת, והכסף לא מוחזר"
-related: [assistance-eligible, family-payments, financial-education]
+related: [assistance-eligible, family-payments, family-payments-married, financial-education]
 to_verify:
   - "עמ׳ 168: לא מפורש מי מזמין את המוצר מהספק. בדף רק שהספק מתאם את ההובלה."
 sources:

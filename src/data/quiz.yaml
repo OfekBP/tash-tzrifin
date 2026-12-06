@@ -50,7 +50,8 @@
   questions:
     - q: מה תרצו לבדוק?
       options:
-        - { label: תשלומי משפחה, add: [family-payments] }
+        - { label: תשמ״ש הורים, add: [family-payments] }
+        - { label: תשמ״ש נשוי, add: [family-payments-married] }
         - { label: שכר דירה, add: [rent] }
         - { label: הקלות בתנאי שירות, add: [built-in-relief] }
 - id: health
