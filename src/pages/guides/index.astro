@@ -19,7 +19,7 @@ const rows = [...guides.filter((g) => g.data.order < 5), null, ...guides.filter(
   <div class="gcards" id="list">
     {rows.map((g) => g ? (
       <a class="gcard" href={href(`/guides/${g.id}/`)} data-search={`${g.data.title}|${g.data.keywords.join(' ')}|${g.data.summary}`}>
-        {logos[g.id] ? <span class="gicon logo"><img src={href(logos[g.id])} alt="" width="28" height="28" /></span> : <span class="gicon"><Icon name={icons[g.id] ?? 'doc'} /></span>}
+        {logos[g.id] ? <span class="gicon logo"><img src={href(logos[g.id])} alt="" width="24" height="24" /></span> : <span class="gicon"><Icon name={icons[g.id] ?? 'doc'} /></span>}
         <span class="tx">
           <span class="t" data-hl>{g.data.title}{isDraft(g) ? <span class="badge" style="margin-inline-start: 8px">טיוטה</span> : null}</span>
           <span class="s" data-hl>{g.data.summary}</span>
