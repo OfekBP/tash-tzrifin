@@ -98,10 +98,10 @@ const tabs = [
         <span class="grow"></span>
         {hero ? <a class="icon-btn" href={href('/search/')} aria-label="חיפוש"><Icon name="search" /></a> : null}
         {hero ? (
-          <div class="a2hs-tip" hidden>
-            <button type="button" class="a2hs-go"><b>הוסיפו את האתר למסך הבית</b><span>ככה פותחים אותו בלחיצה אחת</span></button>
-            <button type="button" class="a2hs-x" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg></button>
-          </div>
+          <button type="button" class="a2hs-chip" aria-label="הוספה למסך הבית" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" /><path d="M12 8v7M8.5 11.5 12 8l3.5 3.5" /></svg>
+            <span>למסך הבית</span>
+          </button>
         ) : (
           <button type="button" class="a2hs-btn" aria-label="הוספה למסך הבית" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" /><path d="M12 8v7M8.5 11.5 12 8l3.5 3.5" /></svg>
@@ -259,22 +259,15 @@ const tabs = [
   addEventListener('hashchange', openTarget);
 
   // מי שנכנס מהדפדפן ולא מהאפליקציה שבמסך הבית: כפתור קטן שמראה איך מוסיפים. הוא נעלם רק אחרי ״לא להציג שוב״
-  const a2hsPill = document.querySelector<HTMLButtonElement>('.a2hs-btn');
-  const a2hsTip = document.querySelector<HTMLElement>('.a2hs-tip');
-  const a2hs: HTMLElement | null = a2hsPill ?? a2hsTip;
+  const a2hs = document.querySelector<HTMLButtonElement>('.a2hs-btn, .a2hs-chip');
   const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
   let a2hsDone = false;
-  try { a2hsDone = localStorage.getItem('a2hs') === '1' || sessionStorage.getItem('a2hs') === '1'; } catch { /* אחסון חסום: מציגים */ }
+  try { a2hsDone = localStorage.getItem('a2hs') === '1'; } catch { /* אחסון חסום: מציגים */ }
   if (a2hs && !standalone && !a2hsDone && /iphone|ipad|android/i.test(navigator.userAgent)) {
     a2hs.hidden = false;
-    // בבית: בועה שיוצאת מסימן השאלה. ה-X סוגר אותה עד סוף הביקור, ״לא להציג שוב״ בחלון סוגר אותה לתמיד
-    a2hsTip?.querySelector('.a2hs-x')?.addEventListener('click', () => {
-      a2hsTip.hidden = true;
-      try { sessionStorage.setItem('a2hs', '1'); } catch { /* ממשיכים */ }
-    });
-    (a2hsPill ?? a2hsTip!.querySelector<HTMLButtonElement>('.a2hs-go')!).addEventListener('click', async () => {
+    a2hs.addEventListener('click', async () => {
       const { startTour } = await import('../lib/tour');
-      startTour(/android/i.test(navigator.userAgent) ? 'install-android' : 'install-ios', a2hsPill ?? document.querySelector<HTMLElement>('.help-btn')!, {
+      startTour(/android/i.test(navigator.userAgent) ? 'install-android' : 'install-ios', a2hs, {
         label: 'לא להציג שוב',
         run: () => {
           try { localStorage.setItem('a2hs', '1'); } catch { /* ממשיכים */ }
