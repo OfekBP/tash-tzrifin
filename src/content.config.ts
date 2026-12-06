@@ -147,8 +147,8 @@ const guides = defineCollection({
           remember: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
         })
         .optional(),
-      /** איגרת אינטראקטיבית: קבוצות של כרטיסי אייקון, כל כרטיס מוביל לקישור */
-      logo: z.string().optional(), // לוגו בראש האיגרת (נתיב תחת public)
+      /** מדריך אינטראקטיבי: קבוצות של כרטיסי אייקון, כל כרטיס מוביל לקישור */
+      logo: z.string().optional(), // לוגו בראש המדריך (נתיב תחת public)
       tiles: z
         .array(z.object({ title: z.string(), items: z.array(z.object({ label: z.string(), note: z.string().optional(), url: z.string(), icon: z.string(), logo: z.string().optional() })).min(1) }))
         .default([]),
