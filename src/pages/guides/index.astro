@@ -9,7 +9,9 @@ const links = await visible('links');
 const tashLink = links.find((l) => l.id === 'tash-btouch');
 const banksRow = { t: 'אישורים מהבנק', s: 'ריכוז יתרות, עו״ש, פירוט אשראי ואישור בעלות חשבון', k: 'בנק לאומי הפועלים דיסקונט מזרחי תדפיס אישור בעלות חשבון מסמכים כלכליים' };
 // שורת הבנקים יושבת בין מדריכי ת״ש בטאצ׳ למדריך המפקדים
-const icons: Record<string, string> = { 'tash-btouch': 'tashbtouch', 'tash-btouch-steps': 'tashbtouch', 'submit-request': 'doc', 'commanders-interviews': 'group', 'lone-release-links': 'star', 'lone-career-links': 'rank', 'national-insurance': 'btl' };
+const icons: Record<string, string> = { 'submit-request': 'doc', 'commanders-interviews': 'group', 'lone-release-links': 'star', 'lone-career-links': 'rank' };
+/** הלוגו האמיתי של המערכת, בקווי מתאר דקים בכחול האתר (במקום אייקון קו) */
+const logos: Record<string, string> = { 'tash-btouch': '/logos/tash-btouch-outline.webp', 'tash-btouch-steps': '/logos/tash-btouch-outline.webp', 'national-insurance': '/logos/btl-outline.webp' };
 const rows = [...guides.filter((g) => g.data.order < 5), null, ...guides.filter((g) => g.data.order >= 5)];
 ---
 <Base title="מדריכים וכלים" lead="ארגז כלים לעשייה בפועל" description="מדריכים פרקטיים לחייל: אישורים מהבנק, ת״ש בטאצ׳ ועוד">
@@ -17,7 +19,7 @@ const rows = [...guides.filter((g) => g.data.order < 5), null, ...guides.filter(
   <div class="gcards" id="list">
     {rows.map((g) => g ? (
       <a class="gcard" href={href(`/guides/${g.id}/`)} data-search={`${g.data.title}|${g.data.keywords.join(' ')}|${g.data.summary}`}>
-        <span class="gicon"><Icon name={icons[g.id] ?? 'doc'} /></span>
+        {logos[g.id] ? <span class="gicon logo"><img src={href(logos[g.id])} alt="" width="28" height="28" /></span> : <span class="gicon"><Icon name={icons[g.id] ?? 'doc'} /></span>}
         <span class="tx">
           <span class="t" data-hl>{g.data.title}{isDraft(g) ? <span class="badge" style="margin-inline-start: 8px">טיוטה</span> : null}</span>
           <span class="s" data-hl>{g.data.summary}</span>
